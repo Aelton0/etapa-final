@@ -375,16 +375,15 @@
     }
 
     .cta-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
       align-items: center;
-      justify-content: center;
       gap: 12px;
       width: 100%;
     }
 
     .cta-row .btn-primary {
-      flex: 1.4;
-      width: auto;
+      width: 100%;
       min-width: 0;
     }
 
@@ -1085,14 +1084,15 @@
       const dodgeSteps = [
         { label: "Não", hint: "ué, escorregou do dedo 😏", scale: 1 },
         { label: "Não", hint: "o RH não aceita desistência 😂", scale: 0.94 },
-        { label: "Nãão…", hint: "tá encolhendo, hein 👀", scale: 0.84 },
-        { label: "talvez?", hint: "desiste logo, a vaga já é tua 😌", scale: 0.78 },
+        { label: "Nãão…", hint: "tá encolhendo, hein 👀", scale: 0.88 },
+        { label: "talvez?", hint: "desiste logo, a vaga já é tua 😌", scale: 0.83 },
         { label: "Tá, sim! 💌", hint: "sabia que você ia clicar 😄", scale: 1, surrendered: true }
       ];
 
       let dodgeCount = 0;
       let lastDodgeX = -1;
       let lastDodgeY = -1;
+      let lastDodgeAt = 0;
 
       function moveNoButtonSafely(scale) {
         if (prefersReducedMotion()) {
@@ -1129,12 +1129,18 @@
       }
 
       function handleNoAttempt() {
-        const currentStep = dodgeSteps[Math.min(dodgeCount, dodgeSteps.length - 1)];
         if (noBtn.classList.contains("is-surrendered")) {
           goToStep(2);
           return;
         }
 
+        const now = performance.now();
+        if (now - lastDodgeAt < 180) {
+          return;
+        }
+        lastDodgeAt = now;
+
+        const currentStep = dodgeSteps[Math.min(dodgeCount, dodgeSteps.length - 1)];
         dodgeCount += 1;
         noBtn.textContent = currentStep.label;
         runawayHint.textContent = currentStep.hint;
