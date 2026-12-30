@@ -6,15 +6,15 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FCF8F3">
 
-  <title>Etapa final</title>
+  <title>Atualização de cadastro</title>
 
   <!-- Prévia de link neutra (sem nome pessoal) -->
-  <meta property="og:title" content="Etapa final">
-  <meta property="og:description" content="Etapa final">
+  <meta property="og:title" content="Atualização de cadastro">
+  <meta property="og:description" content="Comunicado oficial · RH">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Etapa final">
-  <meta name="twitter:description" content="Etapa final">
+  <meta name="twitter:title" content="Atualização de cadastro">
+  <meta name="twitter:description" content="Comunicado oficial · RH">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,22 +156,50 @@
       white-space: nowrap;
     }
 
-    /* Barra de progresso */
+    /* Barra de progresso com moto */
+    .progress-wrap {
+      position: relative;
+      padding-top: 12px;
+      margin-bottom: 22px;
+    }
+
     .progress-track {
       width: 100%;
       height: 5px;
       background: var(--surface-soft);
       border-radius: var(--radius-pill);
       overflow: hidden;
-      margin-bottom: 22px;
     }
 
     .progress-fill {
       height: 100%;
-      width: 25%;
+      width: 20%;
       background: linear-gradient(90deg, var(--accent), var(--gold));
       border-radius: var(--radius-pill);
-      transition: width 360ms var(--ease-out);
+      transition: width 380ms var(--ease-out);
+    }
+
+    .progress-moto {
+      position: absolute;
+      top: -2px;
+      left: calc(20% - 14px);
+      font-size: 1.12rem;
+      line-height: 1;
+      transform: scaleX(-1);
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 2px 0 rgba(53, 18, 34, 0.14));
+      transition: left 380ms var(--ease-out);
+    }
+
+    .progress-moto.is-riding {
+      animation: motoBump 340ms var(--ease-out);
+    }
+
+    @keyframes motoBump {
+      0% { transform: scaleX(-1) translateY(0) rotate(0deg); }
+      40% { transform: scaleX(-1) translateY(-3px) rotate(-5deg); }
+      100% { transform: scaleX(-1) translateY(0) rotate(0deg); }
     }
 
     /* Palco central */
@@ -238,11 +266,11 @@
     }
 
     .hero-title {
-      font-size: clamp(2.1rem, 8.6vw, 3.05rem);
+      font-size: clamp(2.05rem, 8.2vw, 2.95rem);
     }
 
     .step-title {
-      font-size: clamp(2.05rem, 8.4vw, 2.8rem);
+      font-size: clamp(2rem, 8vw, 2.75rem);
     }
 
     /* Sublinhado ondulado estilo feito à mão */
@@ -259,10 +287,10 @@
     }
 
     .subtitle {
-      font-size: clamp(1.04rem, 4.1vw, 1.16rem);
+      font-size: clamp(1.02rem, 4vw, 1.14rem);
       color: var(--plum-muted);
       margin: 14px 0 0;
-      max-width: 34ch;
+      max-width: 36ch;
     }
 
     .context-pill {
@@ -298,8 +326,66 @@
       padding-top: 16px;
       border-top: 1.5px dashed var(--border);
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--plum-muted);
+    }
+
+    /* Card de conquista (Tela 2) */
+    .achievement-card {
+      background: var(--surface);
+      border: 2px solid var(--plum);
+      border-radius: var(--radius-xl);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-tactile);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .achievement-text {
+      margin: 0;
+      font-size: 1.03rem;
+      line-height: 1.58;
+      color: var(--plum-soft);
+    }
+
+    .perks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0;
+      padding: 16px 0 0;
+      border-top: 1.5px dashed var(--border);
+      list-style: none;
+    }
+
+    .perk-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--plum);
+    }
+
+    .perk-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--plum);
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    /* Ações em pilha */
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     /* Botão primário tátil */
@@ -363,94 +449,6 @@
       transform: scale(0.985);
     }
 
-    .invite-question {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 5.4vw, 1.65rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-align: center;
-      color: var(--plum);
-      margin: 2px 0 -8px;
-    }
-
-    /* Arena do botão "Não" fujão na Tela 1 */
-    .cta-arena {
-      position: relative;
-      width: 100%;
-      min-height: 132px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .cta-row {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .cta-row .btn-primary {
-      width: 100%;
-      min-width: 0;
-    }
-
-    .btn-runaway {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 54px;
-      min-width: 104px;
-      padding: 14px 20px;
-      border: 2px solid var(--plum);
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      color: var(--plum);
-      font-family: var(--font-sans);
-      font-size: 1.02rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-tactile-sm);
-      touch-action: manipulation;
-      user-select: none;
-      transition:
-        left 200ms var(--ease-out),
-        top 200ms var(--ease-out),
-        transform 180ms var(--ease-out),
-        background-color 180ms var(--ease-out),
-        color 180ms var(--ease-out);
-    }
-
-    .btn-runaway:hover {
-      background: var(--surface-soft);
-    }
-
-    .btn-runaway.is-dodging {
-      position: absolute;
-      z-index: 5;
-      margin: 0;
-    }
-
-    .btn-runaway.is-surrendered {
-      background: var(--accent);
-      color: #FFFFFF;
-      box-shadow: var(--shadow-tactile);
-    }
-
-    .btn-runaway.is-surrendered:hover {
-      background: var(--accent-hover);
-    }
-
-    .runaway-hint {
-      margin: -10px 0 0;
-      font-size: 0.88rem;
-      color: var(--plum-muted);
-      text-align: center;
-      min-height: 1.4em;
-    }
-
     /* Lista de opções táteis */
     .options-list {
       display: grid;
@@ -470,7 +468,7 @@
       background: var(--surface);
       color: var(--plum);
       font-family: var(--font-sans);
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
@@ -515,21 +513,46 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
+      min-width: 38px;
+      height: 36px;
+      padding: 0 6px;
       border-radius: 10px;
       background: var(--surface-soft);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       flex-shrink: 0;
       transition: background-color 150ms var(--ease-out);
+    }
+
+    .option-icon--mono {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
 
     .option-btn.is-selected .option-icon {
       background: rgba(255, 255, 255, 0.22);
     }
 
+    .option-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
     .option-label {
       overflow-wrap: break-word;
+    }
+
+    .option-note {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--plum-muted);
+    }
+
+    .option-btn.is-selected .option-note {
+      color: rgba(255, 255, 255, 0.86);
     }
 
     .option-arrow {
@@ -548,21 +571,11 @@
       transform: translateX(3px);
     }
 
-    /* Tela final: card ameixa profundo (contraste marcante) */
-    .summary-card {
-      background: var(--plum);
-      color: #FCF8F3;
-      border: 2px solid var(--plum);
-      border-radius: var(--radius-xl);
-      padding: 26px 22px;
-      box-shadow: 0 8px 28px rgba(53, 18, 34, 0.18);
-      position: relative;
-      overflow: hidden;
-    }
-
+    /* Selo animado (Tela 2 e Tela 5) */
     .stamp {
       display: inline-flex;
       align-items: center;
+      align-self: flex-start;
       gap: 6px;
       font-family: var(--font-mono);
       font-size: 0.74rem;
@@ -571,11 +584,44 @@
       text-transform: uppercase;
       color: var(--plum);
       background: var(--gold);
+      border: 1.5px solid var(--plum);
       border-radius: var(--radius-pill);
       padding: 5px 12px;
-      margin-bottom: 18px;
       transform: rotate(-2.5deg);
       opacity: 0;
+    }
+
+    .stamp-btn {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .stamp-btn:hover {
+      background: #F9C561;
+    }
+
+    .stamp-btn:active {
+      transform: scale(0.95) rotate(-2deg);
+    }
+
+    .stamp-btn.is-popping {
+      animation: stampPop 320ms var(--ease-out);
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(1) rotate(-2.5deg); }
+      45% { transform: scale(1.12) rotate(1.5deg); }
+      100% { transform: scale(1) rotate(-2.5deg); }
+    }
+
+    .stamp-egg-note {
+      margin: 8px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      color: rgba(244, 179, 66, 0.92);
+      min-height: 1.2em;
     }
 
     .screen.is-active .stamp.is-stamped {
@@ -585,7 +631,7 @@
     @keyframes stampIn {
       0% {
         opacity: 0;
-        transform: scale(1.38) rotate(-7deg);
+        transform: scale(1.36) rotate(-7deg);
       }
       70% {
         opacity: 1;
@@ -595,6 +641,48 @@
         opacity: 1;
         transform: scale(1) rotate(-2.5deg);
       }
+    }
+
+    /* Tela final: ticket / vale-comemoração ameixa profundo */
+    .summary-card {
+      background: var(--plum);
+      color: #FCF8F3;
+      border: 2px solid var(--plum);
+      border-radius: var(--radius-xl);
+      padding: 24px 22px 22px;
+      box-shadow: 0 8px 28px rgba(53, 18, 34, 0.18);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ticket-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ticket-stamp-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .summary-card .stamp {
+      border-color: var(--gold);
+      margin-bottom: 0;
+    }
+
+    .ticket-serial {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(252, 248, 243, 0.56);
+      padding-top: 6px;
+      white-space: nowrap;
     }
 
     .summary-rows {
@@ -627,25 +715,81 @@
     .summary-row dd {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 1.42rem;
+      font-size: 1.32rem;
       font-weight: 600;
       color: #FFFFFF;
     }
 
-    .signature {
-      margin: 20px 0 0;
-      padding-top: 16px;
-      border-top: 1.5px dashed rgba(252, 248, 243, 0.24);
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.05rem;
-      color: rgba(252, 248, 243, 0.86);
+    .summary-row dd.is-meta {
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: rgba(252, 248, 243, 0.88);
     }
 
-    .final-actions {
+    .ticket-perforation {
+      position: relative;
+      height: 1px;
+      margin: 20px -22px 16px;
+      border-top: 2px dashed rgba(252, 248, 243, 0.24);
+    }
+
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg);
+      transform: translateY(-50%);
+    }
+
+    .ticket-perforation::before {
+      left: -12px;
+    }
+
+    .ticket-perforation::after {
+      right: -12px;
+    }
+
+    .ticket-footer {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .signature {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: rgba(252, 248, 243, 0.88);
+    }
+
+    .ticket-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    @media (min-width: 640px) {
+      .ticket-perforation {
+        margin-left: -28px;
+        margin-right: -28px;
+      }
+    }
+
+    .note-foot {
+      margin: -6px 0 0;
+      font-size: 0.86rem;
+      color: var(--plum-muted);
+      text-align: center;
     }
 
     /* Foco visível para teclado */
@@ -660,6 +804,7 @@
       }
 
       .invite-card,
+      .achievement-card,
       .summary-card {
         padding: 32px 28px;
       }
@@ -698,48 +843,93 @@
         </svg>
         <span>Voltar</span>
       </button>
-      <span id="step-badge" class="step-badge" aria-live="polite">01 / 04</span>
+      <span id="step-badge" class="step-badge" aria-live="polite">01 / 05</span>
     </header>
 
-    <div class="progress-track" aria-hidden="true">
-      <div id="progress-fill" class="progress-fill"></div>
+    <div class="progress-wrap" aria-hidden="true">
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <span id="progress-moto" class="progress-moto">🏍️</span>
     </div>
 
     <main class="stage">
-      <!-- Tela 1: Abertura -->
+      <!-- Tela 1: Atualização de Cadastro -->
       <section id="screen-1" class="screen is-active" data-step="1" aria-labelledby="title-1">
         <div class="invite-card">
-          <p class="eyebrow">Processo seletivo · RH</p>
+          <p class="eyebrow">Comunicado oficial · RH</p>
           <h1 id="title-1" class="hero-title" tabindex="-1">
-            Alessandra, você avançou para a <span class="squiggle">etapa final</span>.
+            Alessandra, chegou uma <span class="squiggle">atualização</span> no seu cadastro.
           </h1>
           <p class="subtitle">
-            Formato: presencial. Avaliadores: nós dois.
+            O RH notou uma mudança importante na sua semana e precisou registrar por escrito.
           </p>
           <div class="invite-meta">
-            <span>CONCORRÊNCIA: ZERO</span>
-            <span>VAGA: GARANTIDA</span>
+            <span>STATUS: MOTORIZADA</span>
+            <span>ROTINA: 08H–22H45</span>
           </div>
         </div>
 
-        <p class="invite-question">Aceita sair comigo?</p>
-
-        <div id="cta-arena" class="cta-arena">
-          <div class="cta-row">
-            <button type="button" id="start-btn" class="btn-primary">
-              <span>Sim!</span>
-            </button>
-            <button type="button" id="no-btn" class="btn-runaway">Não</button>
-          </div>
-        </div>
-        <p id="runaway-hint" class="runaway-hint" aria-live="polite">(toca no "Não"... ele foge 😂)</p>
+        <button type="button" id="start-btn" class="btn-primary">
+          <span>Abrir comunicado</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="M13 6l6 6-6 6"></path>
+          </svg>
+        </button>
       </section>
 
-      <!-- Tela 2: O que vai ser? -->
+      <!-- Tela 2: Celebração da Factor -->
       <section id="screen-2" class="screen" data-step="2" aria-labelledby="title-2">
         <div>
-          <p class="eyebrow">Etapa 02 · Pauta</p>
-          <h2 id="title-2" class="step-title" tabindex="-1">O que vai ser?</h2>
+          <p class="eyebrow">Etapa 02 · Conquista</p>
+          <h2 id="title-2" class="step-title" tabindex="-1">
+            Parabéns pela <span class="squiggle">Factor</span>.
+          </h2>
+        </div>
+
+        <div class="achievement-card">
+          <button type="button" id="congrats-stamp" class="stamp stamp-btn" aria-label="Selo de promoção aprovada, toque para comemorar">★ Promoção aprovada</button>
+          <p class="achievement-text">
+            Quem trabalha das 08h às 18h e ainda segue até as 22h45 sabe o peso de cada conquista.
+            Ir lá e conquistar a sua moto não é pouca coisa, é motivo real de orgulho.
+          </p>
+          <ul class="perks-list" role="list">
+            <li class="perk-item">
+              <span class="perk-badge" aria-hidden="true">🏍️</span>
+              <span>Factor na garagem (e a chave na mão)</span>
+            </li>
+            <li class="perk-item">
+              <span class="perk-badge" aria-hidden="true">✨</span>
+              <span>Mais liberdade e autonomia no dia a dia</span>
+            </li>
+            <li class="perk-item">
+              <span class="perk-badge" aria-hidden="true">🥂</span>
+              <span>Desculpa oficial do RH pra comemorar</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" id="to-program-btn" class="btn-primary">
+            <span>Continuar</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
+          <button type="button" id="confetti-btn" class="btn-secondary">
+            <span>Soltar mais confete 🎉</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tela 3: O que vai ser? -->
+      <section id="screen-3" class="screen" data-step="3" aria-labelledby="title-3">
+        <div>
+          <p class="eyebrow">Etapa 03 · Pauta</p>
+          <h2 id="title-3" class="step-title" tabindex="-1">Como comemoramos a Factor?</h2>
+          <p class="subtitle">Sem pressa nenhuma, é só pra deixar pré-aprovado.</p>
         </div>
 
         <ul class="options-list" role="list">
@@ -790,20 +980,24 @@
         </ul>
       </section>
 
-      <!-- Tela 3: Quando? -->
-      <section id="screen-3" class="screen" data-step="3" aria-labelledby="title-3">
+      <!-- Tela 4: Quando? (respeitando a rotina 08h–18h e até 22h45) -->
+      <section id="screen-4" class="screen" data-step="4" aria-labelledby="title-4">
         <div>
-          <p class="eyebrow">Etapa 03 · Agenda</p>
-          <h2 id="title-3" class="step-title" tabindex="-1">Quando?</h2>
+          <p class="eyebrow">Etapa 04 · Agenda</p>
+          <h2 id="title-4" class="step-title" tabindex="-1">Quando encaixa na sua rotina?</h2>
+          <p class="subtitle">Horário oficial atualizado: feriados ou depois das 22h45.</p>
           <span id="chosen-program-pill" class="context-pill" hidden></span>
         </div>
 
         <ul class="options-list" role="list">
           <li>
-            <button type="button" class="option-btn" data-day="Terça, 29/12">
+            <button type="button" class="option-btn" data-day="Após as 22h45">
               <span class="option-left">
-                <span class="option-icon" aria-hidden="true">29</span>
-                <span class="option-label">Terça, 29/12</span>
+                <span class="option-icon option-icon--mono" aria-hidden="true">22:45</span>
+                <span class="option-copy">
+                  <span class="option-label">Após as 22h45</span>
+                  <span class="option-note">Um dia mais tranquilo depois do expediente</span>
+                </span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18l6-6-6-6"></path>
@@ -811,10 +1005,13 @@
             </button>
           </li>
           <li>
-            <button type="button" class="option-btn" data-day="Quarta, 30/12">
+            <button type="button" class="option-btn" data-day="No feriado (01/01)">
               <span class="option-left">
-                <span class="option-icon" aria-hidden="true">30</span>
-                <span class="option-label">Quarta, 30/12</span>
+                <span class="option-icon option-icon--mono" aria-hidden="true">01/01</span>
+                <span class="option-copy">
+                  <span class="option-label">No feriado (01/01)</span>
+                  <span class="option-note">Pra já começar o ano comemorando</span>
+                </span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18l6-6-6-6"></path>
@@ -822,21 +1019,24 @@
             </button>
           </li>
           <li>
-            <button type="button" class="option-btn" data-day="Sábado, 02/01">
-              <span class="option-left">
-                <span class="option-icon" aria-hidden="true">02</span>
-                <span class="option-label">Sábado, 02/01</span>
-              </span>
-              <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 18l6-6-6-6"></path>
-              </svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="option-btn" data-day="Outro dia (eu sugiro)">
+            <button type="button" class="option-btn" data-day="Próximo feriado ou folga">
               <span class="option-left">
                 <span class="option-icon" aria-hidden="true">🗓️</span>
-                <span class="option-label">Outro dia (eu sugiro)</span>
+                <span class="option-copy">
+                  <span class="option-label">Próximo feriado ou folga</span>
+                  <span class="option-note">Quando der pra ir sem correria</span>
+                </span>
+              </span>
+              <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="option-btn" data-day="Outro horário (eu sugiro)">
+              <span class="option-left">
+                <span class="option-icon" aria-hidden="true">💬</span>
+                <span class="option-label">Outro horário (eu sugiro)</span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18l6-6-6-6"></path>
@@ -846,35 +1046,54 @@
         </ul>
       </section>
 
-      <!-- Tela 4: Final -->
-      <section id="screen-4" class="screen" data-step="4" aria-labelledby="title-4">
+      <!-- Tela 5: Final -->
+      <section id="screen-5" class="screen" data-step="5" aria-labelledby="title-5">
         <div>
-          <p class="eyebrow">Etapa 04 · Marcado</p>
-          <h2 id="title-4" class="step-title" tabindex="-1">
-            Entrevista <span class="squiggle">agendada</span>.
+          <p class="eyebrow">Etapa 05 · Registrado</p>
+          <h2 id="title-5" class="step-title" tabindex="-1">
+            Comemoração <span class="squiggle">pré-aprovada</span>.
           </h2>
         </div>
 
         <div class="summary-card">
-          <span id="final-stamp" class="stamp">★ Aprovada</span>
+          <div class="ticket-top">
+            <div class="ticket-stamp-wrap">
+              <button type="button" id="final-stamp" class="stamp stamp-btn" aria-label="Selo motorizada, toque para ver um recado">★ Motorizada</button>
+              <p id="stamp-egg-note" class="stamp-egg-note" aria-live="polite"></p>
+            </div>
+            <span class="ticket-serial">VALE · RH-001</span>
+          </div>
 
           <dl class="summary-rows">
             <div class="summary-row">
+              <dt>Motivo</dt>
+              <dd>Conquista da Factor</dd>
+            </div>
+            <div class="summary-row">
               <dt>Programa</dt>
-              <dd id="summary-program">—</dd>
+              <dd id="summary-program">-</dd>
             </div>
             <div class="summary-row">
               <dt>Quando</dt>
-              <dd id="summary-day">—</dd>
+              <dd id="summary-day">-</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Validade</dt>
+              <dd class="is-meta">Sem prazo, quando encaixar na sua rotina</dd>
             </div>
           </dl>
 
-          <p class="signature">Assinado: Elton Johnson, RH</p>
+          <div class="ticket-perforation" aria-hidden="true"></div>
+
+          <div class="ticket-footer">
+            <p class="signature">Assinado: Elton Johnson, RH</p>
+            <span class="ticket-tag">Vale-comemoração</span>
+          </div>
         </div>
 
-        <div class="final-actions">
+        <div class="action-stack">
           <a id="whatsapp-link" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">
-            <span>Confirmar no WhatsApp</span>
+            <span>Mandar no WhatsApp</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17L17 7"></path>
               <path d="M8 7h9v9"></path>
@@ -884,6 +1103,7 @@
             Trocar alguma escolha
           </button>
         </div>
+        <p class="note-foot">Quando quiser, é só chamar. Zero pressa.</p>
       </section>
     </main>
   </div>
@@ -898,13 +1118,14 @@
       // ============================================================
       const WHATSAPP_NUMBER = "5554991934260";
 
-      const OTHER_DAY_LABEL = "Outro dia (eu sugiro)";
+      const OTHER_TIME_LABEL = "Outro horário (eu sugiro)";
+      const TOTAL_STEPS = 5;
 
       const state = {
         step: 1,
         program: "",
         day: "",
-        hasCelebrated: false,
+        celebratedSteps: { 2: false, 5: false },
         transitionTimer: null
       };
 
@@ -912,22 +1133,25 @@
         1: document.getElementById("screen-1"),
         2: document.getElementById("screen-2"),
         3: document.getElementById("screen-3"),
-        4: document.getElementById("screen-4")
+        4: document.getElementById("screen-4"),
+        5: document.getElementById("screen-5")
       };
 
       const backBtn = document.getElementById("back-btn");
       const stepBadge = document.getElementById("step-badge");
       const progressFill = document.getElementById("progress-fill");
+      const progressMoto = document.getElementById("progress-moto");
       const startBtn = document.getElementById("start-btn");
-      const ctaArena = document.getElementById("cta-arena");
-      const noBtn = document.getElementById("no-btn");
-      const runawayHint = document.getElementById("runaway-hint");
+      const toProgramBtn = document.getElementById("to-program-btn");
+      const confettiBtn = document.getElementById("confetti-btn");
       const changeChoicesBtn = document.getElementById("change-choices-btn");
       const chosenProgramPill = document.getElementById("chosen-program-pill");
       const summaryProgram = document.getElementById("summary-program");
       const summaryDay = document.getElementById("summary-day");
       const whatsappLink = document.getElementById("whatsapp-link");
+      const congratsStamp = document.getElementById("congrats-stamp");
       const finalStamp = document.getElementById("final-stamp");
+      const stampEggNote = document.getElementById("stamp-egg-note");
       const programButtons = Array.from(document.querySelectorAll("[data-program]"));
       const dayButtons = Array.from(document.querySelectorAll("[data-day]"));
 
@@ -935,10 +1159,10 @@
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function buildWhatsAppMessage(program, day) {
-        if (day === OTHER_DAY_LABEL) {
-          return "Confirmado: " + program + ". Outro dia, eu sugiro: ";
+        if (day === OTHER_TIME_LABEL) {
+          return "Cadastro atualizado: Factor garantida! Pra comemorar: " + program + ". Outro horário, eu sugiro: ";
         }
-        return "Confirmado: " + program + ", " + day + ". Que horas fica bom?";
+        return "Cadastro atualizado: Factor garantida! Pra comemorar: " + program + ", " + day + ". Fechado?";
       }
 
       function buildWhatsAppUrl(program, day) {
@@ -989,8 +1213,15 @@
         });
 
         backBtn.hidden = nextStep === 1;
-        stepBadge.textContent = "0" + nextStep + " / 04";
-        progressFill.style.width = nextStep * 25 + "%";
+        stepBadge.textContent = "0" + nextStep + " / 0" + TOTAL_STEPS;
+        const pct = (nextStep / TOTAL_STEPS) * 100;
+        progressFill.style.width = pct + "%";
+        progressMoto.style.left = "clamp(0px, calc(" + pct + "% - 14px), calc(100% - 22px))";
+        if (!prefersReducedMotion()) {
+          progressMoto.classList.remove("is-riding");
+          void progressMoto.offsetWidth;
+          progressMoto.classList.add("is-riding");
+        }
 
         syncSelections();
 
@@ -1001,16 +1232,24 @@
 
         window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
 
-        if (nextStep === 4) {
+        if (nextStep === 2) {
+          congratsStamp.classList.add("is-stamped");
+          if (!state.celebratedSteps[2]) {
+            state.celebratedSteps[2] = true;
+            launchCelebration();
+          }
+        }
+
+        if (nextStep === 5) {
           finalStamp.classList.add("is-stamped");
-          if (!state.hasCelebrated) {
-            state.hasCelebrated = true;
+          if (!state.celebratedSteps[5]) {
+            state.celebratedSteps[5] = true;
             launchCelebration();
           }
         }
       }
 
-      // Comemoração única na tela final (respeita prefers-reduced-motion)
+      // Comemoração em canvas (respeita prefers-reduced-motion)
       function launchCelebration() {
         if (prefersReducedMotion()) {
           return;
@@ -1088,95 +1327,45 @@
         window.requestAnimationFrame(frame);
       }
 
-      // Mecânica divertida do botão "Não" que foge dentro da arena sem estourar a tela
-      const dodgeSteps = [
-        { label: "Não", hint: "ué, escorregou do dedo 😏", scale: 1 },
-        { label: "Não", hint: "o RH não aceita desistência 😂", scale: 0.94 },
-        { label: "Nãão…", hint: "tá encolhendo, hein 👀", scale: 0.88 },
-        { label: "talvez?", hint: "desiste logo, a vaga já é tua 😌", scale: 0.83 },
-        { label: "Tá, sim! 💌", hint: "sabia que você ia clicar 😄", scale: 1, surrendered: true }
+      startBtn.addEventListener("click", () => {
+        goToStep(2);
+      });
+
+      toProgramBtn.addEventListener("click", () => {
+        goToStep(3);
+      });
+
+      confettiBtn.addEventListener("click", () => {
+        launchCelebration();
+      });
+
+      const stampNotes = [
+        "revisado e assinado pelo RH",
+        "prioridade máxima na fila",
+        "100% merecido",
+        "validação oficial: Factor na garagem"
       ];
+      let stampNoteIndex = 0;
 
-      let dodgeCount = 0;
-      let lastDodgeX = -1;
-      let lastDodgeY = -1;
-      let lastDodgeAt = 0;
-
-      function moveNoButtonSafely(scale) {
+      function pulseStamp(el) {
         if (prefersReducedMotion()) {
           return;
         }
-        const arenaW = ctaArena.clientWidth;
-        const arenaH = ctaArena.clientHeight;
-        const btnW = noBtn.offsetWidth || 104;
-        const btnH = noBtn.offsetHeight || 54;
-        const maxX = Math.max(0, arenaW - btnW);
-        const minY = 66;
-        const maxY = Math.max(minY, arenaH - btnH);
-
-        let nextX = 0;
-        let nextY = minY;
-
-        for (let attempt = 0; attempt < 12; attempt += 1) {
-          const candidateX = Math.round(Math.random() * maxX);
-          const candidateY = Math.round(minY + Math.random() * Math.max(0, maxY - minY));
-          const dist = Math.hypot(candidateX - lastDodgeX, candidateY - lastDodgeY);
-          nextX = candidateX;
-          nextY = candidateY;
-          if (dist >= 70 || maxX < 70) {
-            break;
-          }
-        }
-
-        lastDodgeX = nextX;
-        lastDodgeY = nextY;
-        noBtn.classList.add("is-dodging");
-        noBtn.style.left = nextX + "px";
-        noBtn.style.top = nextY + "px";
-        noBtn.style.transform = "scale(" + scale + ")";
+        el.classList.remove("is-popping");
+        void el.offsetWidth;
+        el.classList.add("is-popping");
       }
 
-      function handleNoAttempt() {
-        if (noBtn.classList.contains("is-surrendered")) {
-          goToStep(2);
-          return;
-        }
-
-        const now = performance.now();
-        if (now - lastDodgeAt < 180) {
-          return;
-        }
-        lastDodgeAt = now;
-
-        const currentStep = dodgeSteps[Math.min(dodgeCount, dodgeSteps.length - 1)];
-        dodgeCount += 1;
-        noBtn.textContent = currentStep.label;
-        runawayHint.textContent = currentStep.hint;
-
-        if (currentStep.surrendered) {
-          noBtn.classList.remove("is-dodging");
-          noBtn.classList.add("is-surrendered");
-          noBtn.style.left = "";
-          noBtn.style.top = "";
-          noBtn.style.transform = "";
-          return;
-        }
-
-        moveNoButtonSafely(currentStep.scale);
-      }
-
-      noBtn.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "mouse" && !noBtn.classList.contains("is-surrendered")) {
-          handleNoAttempt();
-        }
+      congratsStamp.addEventListener("click", () => {
+        pulseStamp(congratsStamp);
+        launchCelebration();
       });
 
-      noBtn.addEventListener("click", () => {
-        handleNoAttempt();
-      });
-
-      startBtn.addEventListener("click", () => {
-        goToStep(2);
+      finalStamp.addEventListener("click", () => {
+        pulseStamp(finalStamp);
+        stampEggNote.textContent = stampNotes[stampNoteIndex % stampNotes.length];
+        stampNoteIndex += 1;
+        launchCelebration();
       });
 
       backBtn.addEventListener("click", () => {
@@ -1186,7 +1375,7 @@
       });
 
       changeChoicesBtn.addEventListener("click", () => {
-        goToStep(2);
+        goToStep(3);
       });
 
       programButtons.forEach((btn) => {
@@ -1194,7 +1383,7 @@
           state.program = btn.dataset.program;
           syncSelections();
           const delay = prefersReducedMotion() ? 0 : 150;
-          state.transitionTimer = window.setTimeout(() => goToStep(3), delay);
+          state.transitionTimer = window.setTimeout(() => goToStep(4), delay);
         });
       });
 
@@ -1203,7 +1392,7 @@
           state.day = btn.dataset.day;
           syncSelections();
           const delay = prefersReducedMotion() ? 0 : 150;
-          state.transitionTimer = window.setTimeout(() => goToStep(4), delay);
+          state.transitionTimer = window.setTimeout(() => goToStep(5), delay);
         });
       });
 
