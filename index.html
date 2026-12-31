@@ -929,15 +929,18 @@
         <div>
           <p class="eyebrow">Etapa 03 · Pauta</p>
           <h2 id="title-3" class="step-title" tabindex="-1">Como comemoramos a Factor?</h2>
-          <p class="subtitle">Sem pressa nenhuma, é só pra deixar pré-aprovado.</p>
+          <p class="subtitle">Você escolhe o plano, eu cuido do resto.</p>
         </div>
 
         <ul class="options-list" role="list">
           <li>
-            <button type="button" class="option-btn" data-program="Um drink">
+            <button type="button" class="option-btn" data-program="Sushi">
               <span class="option-left">
-                <span class="option-icon" aria-hidden="true">🍸</span>
-                <span class="option-label">Um drink</span>
+                <span class="option-icon" aria-hidden="true">🍣</span>
+                <span class="option-copy">
+                  <span class="option-label">Sushi</span>
+                  <span class="option-note">Pra comemorar a Factor do jeito certo</span>
+                </span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18l6-6-6-6"></path>
@@ -945,10 +948,13 @@
             </button>
           </li>
           <li>
-            <button type="button" class="option-btn" data-program="Um café">
+            <button type="button" class="option-btn" data-program="Mexicana">
               <span class="option-left">
-                <span class="option-icon" aria-hidden="true">☕</span>
-                <span class="option-label">Um café</span>
+                <span class="option-icon" aria-hidden="true">🌮</span>
+                <span class="option-copy">
+                  <span class="option-label">Mexicana</span>
+                  <span class="option-note">Jantar diferente e descontraído</span>
+                </span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18l6-6-6-6"></path>
@@ -956,10 +962,13 @@
             </button>
           </li>
           <li>
-            <button type="button" class="option-btn" data-program="Um sorvete">
+            <button type="button" class="option-btn" data-program="Cinema">
               <span class="option-left">
-                <span class="option-icon" aria-hidden="true">🍨</span>
-                <span class="option-label">Um sorvete</span>
+                <span class="option-icon" aria-hidden="true">🎬</span>
+                <span class="option-copy">
+                  <span class="option-label">Cinema</span>
+                  <span class="option-note">Sem esforço, só sentar e curtir</span>
+                </span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18l6-6-6-6"></path>
@@ -967,10 +976,13 @@
             </button>
           </li>
           <li>
-            <button type="button" class="option-btn" data-program="Me surpreenda">
+            <button type="button" class="option-btn" data-program="Algo mais casual">
               <span class="option-left">
-                <span class="option-icon" aria-hidden="true">✨</span>
-                <span class="option-label">Me surpreenda</span>
+                <span class="option-icon" aria-hidden="true">🍔</span>
+                <span class="option-copy">
+                  <span class="option-label">Algo mais casual</span>
+                  <span class="option-note">Hambúrguer ou petisco sem cerimônia</span>
+                </span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18l6-6-6-6"></path>
@@ -980,37 +992,23 @@
         </ul>
       </section>
 
-      <!-- Tela 4: Quando? (respeitando a rotina 08h–18h e até 22h45) -->
+      <!-- Tela 4: Convocação (horários diretos: feriado 01/01 ou após 22h45) -->
       <section id="screen-4" class="screen" data-step="4" aria-labelledby="title-4">
         <div>
-          <p class="eyebrow">Etapa 04 · Agenda</p>
-          <h2 id="title-4" class="step-title" tabindex="-1">Quando encaixa na sua rotina?</h2>
-          <p class="subtitle">Horário oficial atualizado: feriados ou depois das 22h45.</p>
+          <p class="eyebrow">Etapa 04 · Convocação</p>
+          <h2 id="title-4" class="step-title" tabindex="-1">Que horas eu passo te pegar?</h2>
+          <p class="subtitle">Dessa vez não fica em aberto. Escolhe uma:</p>
           <span id="chosen-program-pill" class="context-pill" hidden></span>
         </div>
 
         <ul class="options-list" role="list">
           <li>
-            <button type="button" class="option-btn" data-day="Após as 22h45">
-              <span class="option-left">
-                <span class="option-icon option-icon--mono" aria-hidden="true">22:45</span>
-                <span class="option-copy">
-                  <span class="option-label">Após as 22h45</span>
-                  <span class="option-note">Um dia mais tranquilo depois do expediente</span>
-                </span>
-              </span>
-              <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 18l6-6-6-6"></path>
-              </svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="option-btn" data-day="No feriado (01/01)">
+            <button type="button" class="option-btn" data-day="Amanhã (01/01) às 20h">
               <span class="option-left">
                 <span class="option-icon option-icon--mono" aria-hidden="true">01/01</span>
                 <span class="option-copy">
-                  <span class="option-label">No feriado (01/01)</span>
-                  <span class="option-note">Pra já começar o ano comemorando</span>
+                  <span class="option-label">Amanhã (01/01) às 20h</span>
+                  <span class="option-note">Feriado, começo o ano já passando aí</span>
                 </span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1019,12 +1017,12 @@
             </button>
           </li>
           <li>
-            <button type="button" class="option-btn" data-day="Próximo feriado ou folga">
+            <button type="button" class="option-btn" data-day="Amanhã (01/01) às 21h30">
               <span class="option-left">
-                <span class="option-icon" aria-hidden="true">🗓️</span>
+                <span class="option-icon option-icon--mono" aria-hidden="true">21:30</span>
                 <span class="option-copy">
-                  <span class="option-label">Próximo feriado ou folga</span>
-                  <span class="option-note">Quando der pra ir sem correria</span>
+                  <span class="option-label">Amanhã (01/01) às 21h30</span>
+                  <span class="option-note">Mais tarde, clima mais calmo</span>
                 </span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1033,10 +1031,27 @@
             </button>
           </li>
           <li>
-            <button type="button" class="option-btn" data-day="Outro horário (eu sugiro)">
+            <button type="button" class="option-btn" data-day="Próximo dia útil às 23h">
               <span class="option-left">
-                <span class="option-icon" aria-hidden="true">💬</span>
-                <span class="option-label">Outro horário (eu sugiro)</span>
+                <span class="option-icon option-icon--mono" aria-hidden="true">23:00</span>
+                <span class="option-copy">
+                  <span class="option-label">Próximo dia útil às 23h</span>
+                  <span class="option-note">Passo te pegar logo depois das 22h45</span>
+                </span>
+              </span>
+              <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="option-btn" data-day="Sábado (02/01) às 20h">
+              <span class="option-left">
+                <span class="option-icon option-icon--mono" aria-hidden="true">02/01</span>
+                <span class="option-copy">
+                  <span class="option-label">Sábado (02/01) às 20h</span>
+                  <span class="option-note">Pra ir sem olhar o relógio</span>
+                </span>
               </span>
               <svg class="option-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18l6-6-6-6"></path>
@@ -1049,9 +1064,9 @@
       <!-- Tela 5: Final -->
       <section id="screen-5" class="screen" data-step="5" aria-labelledby="title-5">
         <div>
-          <p class="eyebrow">Etapa 05 · Registrado</p>
+          <p class="eyebrow">Etapa 05 · Convocação oficial</p>
           <h2 id="title-5" class="step-title" tabindex="-1">
-            Comemoração <span class="squiggle">pré-aprovada</span>.
+            Combinado. <span class="squiggle">Passo te pegar</span>.
           </h2>
         </div>
 
@@ -1074,12 +1089,12 @@
               <dd id="summary-program">-</dd>
             </div>
             <div class="summary-row">
-              <dt>Quando</dt>
+              <dt>Passo te pegar</dt>
               <dd id="summary-day">-</dd>
             </div>
             <div class="summary-row">
-              <dt>Validade</dt>
-              <dd class="is-meta">Sem prazo, quando encaixar na sua rotina</dd>
+              <dt>Status</dt>
+              <dd class="is-meta">Só confirmar no WhatsApp pra eu alinhar a saída</dd>
             </div>
           </dl>
 
@@ -1093,17 +1108,17 @@
 
         <div class="action-stack">
           <a id="whatsapp-link" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">
-            <span>Mandar no WhatsApp</span>
+            <span>Confirmar no WhatsApp</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17L17 7"></path>
               <path d="M8 7h9v9"></path>
             </svg>
           </a>
           <button type="button" id="change-choices-btn" class="btn-secondary">
-            Trocar alguma escolha
+            Trocar horário ou programa
           </button>
         </div>
-        <p class="note-foot">Quando quiser, é só chamar. Zero pressa.</p>
+        <p class="note-foot">Sem deixar em aberto dessa vez. Já vou deixar reservado.</p>
       </section>
     </main>
   </div>
@@ -1118,7 +1133,6 @@
       // ============================================================
       const WHATSAPP_NUMBER = "5554991934260";
 
-      const OTHER_TIME_LABEL = "Outro horário (eu sugiro)";
       const TOTAL_STEPS = 5;
 
       const state = {
@@ -1159,10 +1173,7 @@
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function buildWhatsAppMessage(program, day) {
-        if (day === OTHER_TIME_LABEL) {
-          return "Cadastro atualizado: Factor garantida! Pra comemorar: " + program + ". Outro horário, eu sugiro: ";
-        }
-        return "Cadastro atualizado: Factor garantida! Pra comemorar: " + program + ", " + day + ". Fechado?";
+        return "Cadastro atualizado: Factor garantida! Programa escolhido: " + program + ". Pode passar me pegar: " + day + ".";
       }
 
       function buildWhatsAppUrl(program, day) {
